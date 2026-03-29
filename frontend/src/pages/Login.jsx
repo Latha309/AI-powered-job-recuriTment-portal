@@ -27,12 +27,13 @@ export default function Login() {
     setWorking(true);
 
     try {
+      let userData;
       if (isLogin) {
-        await login(formData.email, formData.password, role);
+        userData = await login(formData.email, formData.password, role);
       } else {
-        await register(formData.name, formData.email, formData.password, role);
+        userData = await register(formData.name, formData.email, formData.password, role);
       }
-      navigate(role === 'candidate' ? '/candidate' : '/recruiter');
+      navigate(userData.role === 'candidate' ? '/candidate' : '/recruiter');
     } catch (err) {
       console.error(err);
     } finally {

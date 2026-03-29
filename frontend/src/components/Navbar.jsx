@@ -36,12 +36,16 @@ export default function Navbar() {
             <Link to="/" className={`text-sm font-medium transition-colors hover:text-blue-600 ${location.pathname === '/' ? 'text-blue-600' : 'text-gray-600 dark:text-gray-300'}`}>
               Home
             </Link>
-            <Link to="/candidate" className={`text-sm font-medium transition-colors hover:text-blue-600 ${location.pathname === '/candidate' ? 'text-blue-600' : 'text-gray-600 dark:text-gray-300'}`}>
-              Candidate Portal
-            </Link>
-            <Link to="/recruiter" className={`text-sm font-medium transition-colors hover:text-blue-600 ${location.pathname === '/recruiter' ? 'text-blue-600' : 'text-gray-600 dark:text-gray-300'}`}>
-              For Recruiters
-            </Link>
+            {(!user || user.role === 'candidate') && (
+              <Link to="/candidate" className={`text-sm font-medium transition-colors hover:text-blue-600 ${location.pathname === '/candidate' ? 'text-blue-600' : 'text-gray-600 dark:text-gray-300'}`}>
+                Candidate Portal
+              </Link>
+            )}
+            {(!user || user.role === 'recruiter') && (
+              <Link to="/recruiter" className={`text-sm font-medium transition-colors hover:text-blue-600 ${location.pathname === '/recruiter' ? 'text-blue-600' : 'text-gray-600 dark:text-gray-300'}`}>
+                For Recruiters
+              </Link>
+            )}
             <div className="border-l border-gray-300 dark:border-gray-700 h-6 mx-2"></div>
 
             {user ? (
@@ -72,8 +76,12 @@ export default function Navbar() {
       {mobileMenuOpen && (
         <div className="md:hidden bg-white dark:bg-gray-950 border-b border-gray-200 dark:border-gray-800 px-4 pt-2 pb-6 space-y-4 shadow-xl">
           <Link to="/" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 text-base font-medium text-gray-900 dark:text-white rounded-md hover:bg-gray-50 dark:hover:bg-gray-800">Home</Link>
-          <Link to="/candidate" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 text-base font-medium text-gray-900 dark:text-white rounded-md hover:bg-gray-50 dark:hover:bg-gray-800">Candidate Portal</Link>
-          <Link to="/recruiter" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 text-base font-medium text-gray-900 dark:text-white rounded-md hover:bg-gray-50 dark:hover:bg-gray-800">For Recruiters</Link>
+          {(!user || user.role === 'candidate') && (
+            <Link to="/candidate" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 text-base font-medium text-gray-900 dark:text-white rounded-md hover:bg-gray-50 dark:hover:bg-gray-800">Candidate Portal</Link>
+          )}
+          {(!user || user.role === 'recruiter') && (
+            <Link to="/recruiter" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 text-base font-medium text-gray-900 dark:text-white rounded-md hover:bg-gray-50 dark:hover:bg-gray-800">For Recruiters</Link>
+          )}
           {user ? (
             <button onClick={() => { setMobileMenuOpen(false); logout(); }} className="w-full text-left px-3 py-2 text-base font-medium bg-red-600 text-white rounded-md">
               Logout
